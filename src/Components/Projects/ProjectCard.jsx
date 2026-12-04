@@ -1,6 +1,6 @@
 import { ArrowUpRight } from '@phosphor-icons/react'
 
-export default function ProjectCard({ name, git, img, width, height, alt, tech, description, highlights, featured }) {
+export default function ProjectCard({ name, git, demo, img, width, height, alt, tech, description, highlights, featured }) {
     const meta = <p className="meta">{tech.join(', ')}</p>;
 
     const media = (
@@ -29,16 +29,30 @@ export default function ProjectCard({ name, git, img, width, height, alt, tech, 
                     ))}
                 </ul>
             )}
-            {/* The link's ::after stretches over the card, so the whole card is clickable */}
-            <a
-                className="mt-auto inline-flex items-center gap-1.5 self-start text-sm underline decoration-rule-strong underline-offset-4 transition-colors after:absolute after:inset-0 group-hover:text-accent group-hover:decoration-current"
-                href={git}
-                target="_blank"
-                rel="noreferrer"
-            >
-                View Source <ArrowUpRight size={14} aria-hidden="true" />
-                <span className="sr-only"> for {name} on GitHub</span>
-            </a>
+            <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 self-start">
+                {/* The source link's ::after stretches over the card, so the whole card is clickable */}
+                <a
+                    className="inline-flex items-center gap-1.5 text-sm underline decoration-rule-strong underline-offset-4 transition-colors after:absolute after:inset-0 group-hover:text-accent group-hover:decoration-current"
+                    href={git}
+                    target="_blank"
+                    rel="noreferrer"
+                >
+                    View Source <ArrowUpRight size={14} aria-hidden="true" />
+                    <span className="sr-only"> for {name} on GitHub</span>
+                </a>
+                {/* Sits above the stretched source link so it stays clickable */}
+                {demo && (
+                    <a
+                        className="relative z-10 inline-flex items-center gap-1.5 text-sm underline decoration-rule-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-current"
+                        href={demo}
+                        target="_blank"
+                        rel="noreferrer"
+                    >
+                        Live Demo <ArrowUpRight size={14} aria-hidden="true" />
+                        <span className="sr-only"> of {name}</span>
+                    </a>
+                )}
+            </div>
         </>
     );
 
